@@ -1,0 +1,15 @@
+{
+  "name": "master",
+  "private": true,
+  "description": "Master: the CEO, the Builder and the Manager working as one agent. Short names for the scripts. No dependencies.",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "render": "node scripts/render-tasks.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "test": "node scripts/sh.mjs test.sh",
+    "update": "node scripts/sh.mjs update.sh"
+  }
+}

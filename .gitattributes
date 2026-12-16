@@ -1,0 +1,19 @@
+# Master: how git stores line endings.
+#
+# Every text file is kept with plain line endings (LF), on every computer,
+# Windows included. Scripts then run in Git Bash as they are, and new files
+# need no special care. Notepad and TextEdit read these files fine.
+* text=auto eol=lf
+*.sh text eol=lf
+*.mjs text eol=lf
+*.yaml text eol=lf
+*.csv text eol=lf
+*.md text eol=lf
+
+# Pictures and other binary files are never changed by git.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.pdf binary

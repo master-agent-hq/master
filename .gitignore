@@ -1,0 +1,29 @@
+# Master: files git should not save.
+#
+# Your form, my-business/master.config.yaml, is NOT in this list on purpose.
+# Keep it saved in your own copy of Master, together with the rest of
+# my-business/. It holds no passwords or keys (the form never asks for one).
+
+# The ready-to-paste copies. The render script rebuilds them from your form
+# every time, so there is nothing to keep.
+my-business/ready/
+
+# Packages. Master has none, but tools sometimes create this folder.
+node_modules/
+npm-debug.log*
+
+# Files the computer makes by itself.
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Editors' temporary files.
+*.swp
+*.swo
+*~
+.~lock.*

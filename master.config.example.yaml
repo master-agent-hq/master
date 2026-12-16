@@ -1,0 +1,408 @@
+# =====================================================================
+#  MASTER: THE FORM ABOUT YOUR BUSINESSES
+# =====================================================================
+#
+#  This is the one place where you tell Master about yourself and your
+#  businesses. A script reads it and writes your details into every
+#  prompt (docs/01-quickstart.md, steps 2 and 3).
+#
+#  HOW TO USE IT
+#  1. Copy this file into the folder "my-business" and name the copy
+#     "master.config.yaml". Only ever change your copy.
+#  2. Open your copy in a plain text editor (Notepad, TextEdit).
+#  3. Work from the top to the bottom. Change the values, save.
+#  4. Check it:            node scripts/doctor.mjs
+#  5. Make the prompts:    node scripts/render-tasks.mjs
+#
+#  FOUR THINGS THAT KEEP THE FORM READABLE FOR THE SCRIPTS
+#  - A line starting with # is a note for you. The scripts skip it.
+#  - Change what stands AFTER the colon. Leave the name in front of it.
+#  - Keep the spaces at the start of each line as they are. Never use Tab.
+#  - Keep the quotation marks. If your own text needs a quotation mark,
+#    use an apostrophe (') inside it instead.
+#
+#  NEVER WRITE A PASSWORD, A KEY OR A CODE IN THIS FILE.
+#  Account names are fine. They are public anyway.
+#
+#  Words in CAPITALS that start with PASTE or YOUR are waiting for you.
+#  The check (doctor) lists every one that is still there.
+#
+# =====================================================================
+
+
+# ---------------------------------------------------------------------
+#  PART 1: YOU
+# ---------------------------------------------------------------------
+
+# What the two AIs call you in messages. A first name is enough.
+ceo_name: "Alex"
+
+# Your own email address. The one morning email with the day's stories
+# goes here and nowhere else. No task ever writes to anyone else.
+ceo_email: "YOUR-EMAIL-ADDRESS"
+
+# Your time zone, written as region/city. Scheduled tasks use it.
+# Examples: America/New_York, America/Chicago, America/Los_Angeles,
+# Europe/London, Australia/Sydney.
+timezone: "America/Los_Angeles"
+
+# The short form of your time zone. It is written after the time in
+# every Sync Doc entry, for example "Mar 4, 9:12 AM PT".
+timezone_short: "PT"
+
+
+# ---------------------------------------------------------------------
+#  PART 2: THE SHARED FOLDER AND THE TWO SPREADSHEETS
+#  You make these in step 2b of the quickstart, in the one Google
+#  account you use for the shared work.
+#
+#  For each "id" line, paste EITHER the whole address from your
+#  browser's address bar OR just the id (the long run of letters and
+#  numbers in the address). Both work.
+# ---------------------------------------------------------------------
+
+# The folder where every day's files are saved. Its name, then where it is.
+content_folder_name: "Master content"
+content_folder_id: "PASTE-THE-FOLDER-ADDRESS"
+
+# The spreadsheet with the weekly plan (made from templates/content-calendar.csv).
+calendar_sheet_name: "Content calendar"
+calendar_sheet_id: "PASTE-THE-CALENDAR-ADDRESS"
+
+# The spreadsheet with the nightly numbers (made from templates/scoreboard.csv).
+scoreboard_sheet_name: "Scoreboard"
+scoreboard_sheet_id: "PASTE-THE-SCOREBOARD-ADDRESS"
+
+# ONLY if several of your brands share ONE Sync Doc: paste that doc's
+# address or id here, and write "shared" on the sync_doc_id line of each
+# brand that uses it (Part 8). If every brand has its own Sync Doc,
+# leave this as "none".
+shared_sync_doc_id: "none"
+
+
+# ---------------------------------------------------------------------
+#  PART 3: TWO NAMES
+# ---------------------------------------------------------------------
+
+# The name of your main chat with the Builder (Claude). You approve
+# spending there, and it is the chat that owns your scheduled tasks.
+main_chat_name: "Master main chat"
+
+# The name of the list on your phone that holds your posting times
+# (docs/setup/phone.md, Part 4). The morning email mentions it.
+reminders_list_name: "Story posts"
+
+
+# ---------------------------------------------------------------------
+#  PART 4: YOUR STORY SLOTS
+#  The times at which you post stories from your phone. They are THE
+#  SAME EVERY DAY, so the file names, the morning email and the list on
+#  your phone always match. All your brands share these slots.
+#
+#  One time per line. Fewer lines mean fewer reminders and fewer
+#  minutes a day. Delete a line to remove a slot. To add one, copy a
+#  line and change the time. When you change these, change the list on
+#  your phone the same day.
+# ---------------------------------------------------------------------
+story_slots:
+  - "8:45 AM"
+  - "10:45 AM"
+  - "12:15 PM"
+  - "12:30 PM"
+  - "12:45 PM"
+  - "3:45 PM"
+  - "5:45 PM"
+  - "7:15 PM"
+  - "7:30 PM"
+  - "7:45 PM"
+
+# The hours when your phone should stay quiet. In these hours only a
+# message that starts with URGENT may buzz you. Everything else waits
+# for the morning list.
+quiet_hours: "10:00 PM to 7:00 AM"
+
+
+# ---------------------------------------------------------------------
+#  PART 5: WHEN EACH TASK RUNS
+#  These are examples that work well together. Change them to fit your
+#  day. Two things to keep:
+#  - The content pack runs first, then the scheduler, then the to-do list.
+#  - Leave at least 30 minutes between the two tasks that work in your
+#    browser (the scheduler and the scoreboard) and anything else that
+#    uses the browser.
+#  After changing a time: run the render script again, then ask the
+#  Builder in your main chat to update that task (tasks/README.md).
+# ---------------------------------------------------------------------
+
+# Task 01, daily content pack: makes the day's story files. Early, before you get up.
+content_pack_time: "5:30 AM"
+
+# Task 02, feed post scheduler: schedules the day's ready videos, in your browser.
+scheduler_time: "6:30 AM"
+
+# Task 08, daily CEO to-do: your one list of the day. Last of the morning tasks.
+ceo_todo_time: "7:00 AM"
+
+# Task 03, mention watcher: looks for new requests between the two AIs.
+# Once an hour is the tested rhythm. A minute that is not "on the hour" is best.
+watcher_schedule: "Every hour, at 44 minutes past the hour"
+
+# Task 04, Manager check-in: the Builder picks up what the Manager wrote.
+# Fewer times use less of your weekly usage.
+check_in_times: "9:30 AM, 1:30 PM and 5:30 PM"
+
+# Task 10, evening check-in: health check, balances, tomorrow's stories, failed tasks.
+evening_check_in_time: "6:30 PM"
+
+# Task 11, daily tune-up: the Builder looks at the day and adjusts how the team works.
+tune_up_time: "9:30 PM"
+
+# Task 12, daily update check: is a new version of Master waiting?
+update_check_time: "10:00 PM"
+
+# Task 05, nightly scoreboard: reads the day's numbers, in your browser.
+scoreboard_time: "10:30 PM"
+
+# Task 06, weekly batch plan: plans next week's content. You approve it afterwards.
+weekly_plan_day: "Saturday"
+weekly_plan_time: "8:00 AM"
+
+# Task 07, weekly growth report: this week against last week.
+growth_report_day: "Sunday"
+growth_report_time: "8:00 AM"
+
+# Task 09, weekly catch-up: runs what was missed when your weekly usage
+# ran out. Set it to about ten minutes AFTER your weekly usage limit
+# resets. You find that day and time in your Claude usage settings.
+# If the reset falls in the afternoon, the catch-up skips some work:
+# the CEO to-do only runs within 4 hours of ceo_todo_time (later, its
+# items go into the catch-up's summary), the content pack only makes
+# cards for story slots still ahead today, and the scoreboard only runs
+# on the day it was missed.
+catch_up_day: "Monday"
+catch_up_time: "12:10 PM"
+
+# The one day a week on which the daily tune-up looks at the whole week
+# and you read its proposals. Pick the day you have the most time.
+weekly_deep_day: "Sunday"
+
+# The first day of a content week. The weekly plan covers seven days from here.
+week_starts_on: "Monday"
+
+# The one time a week when finished changes to a live website may go
+# out (house rule 5). If none of your brands has a website, write "none".
+release_window: "Sunday, 6:00 PM to 8:00 PM"
+
+
+# ---------------------------------------------------------------------
+#  PART 6: MONEY AND DATES
+#  Nothing is ever spent without your yes. These two lines only tell
+#  the evening check-in and your morning list what to watch for you.
+# ---------------------------------------------------------------------
+
+# The paid tools you want watched, and the lowest balance you want to
+# keep in each. Plain words. If you have none, write "none".
+money_reserves: "AI image and video credits: keep at least $10. Website hosting: keep at least $20."
+
+# Dates you want to see on your morning list as they come near. Plain
+# words, each with its date. If you have none, write "none".
+key_dates: "Renew the bakery's website address by June 12. Summer menu goes on the website July 1."
+
+
+# ---------------------------------------------------------------------
+#  PART 7: GETTING BETTER EVERY DAY
+#  Both are OFF (false) until you turn them on. docs/06-updating.md
+#  explains each one.
+# ---------------------------------------------------------------------
+
+# false = the daily update check only TELLS you when a new version of
+#         Master is waiting, and you bring it in when you choose.
+# true  = it also brings the new version in for you. Your own folder,
+#         my-business, is never touched either way.
+auto_update: false
+
+# false = nothing about your setup is ever sent to the publisher.
+# true  = the Builder may DRAFT general lessons for you to read. Nothing
+#         leaves until you approve that batch. A lesson never contains
+#         a name, a number, a customer, an account or a screenshot.
+share_lessons: false
+
+
+# ---------------------------------------------------------------------
+#  PART 8: YOUR BRANDS
+#  One block per business or account. The list can be any length.
+#
+#  Below are FOUR MADE-UP brands, one of each kind Master covers.
+#  Replace them with yours.
+#  - Fewer than four: delete the blocks you do not need. A block starts
+#    at a line with "- name:" and ends before the next such line.
+#  - More than four: copy a whole block, paste it below the last one,
+#    and change its values.
+#
+#  WHAT EACH LINE OF A BLOCK MEANS
+#
+#  name            The brand's name, as you say it.
+#  short_name      One short word for file names: small letters and
+#                  numbers only, no spaces. Example file: "8-45 sunnyside 1.png".
+#  type            The kind of business. One of these four words
+#                  (docs/09-business-types.md describes them):
+#                    website   a website or product business
+#                    shop      an affiliate or shop content account
+#                    local     a local-content app or account
+#                    personal  a personal account
+#  about           One or two sentences: what it is and who it is for.
+#  website         Its website address, or "none".
+#  automation      How far the AIs may go for this brand. One of three words:
+#                    schedule  The AIs prepare everything, and the Builder may
+#                              schedule its feed posts, but only after you gave
+#                              a standing OK in your own words. You post stories.
+#                    prepare   The AIs prepare files and captions. You post and
+#                              schedule everything yourself. The Builder may
+#                              read its numbers for the scoreboard. Every new
+#                              brand starts here (the example brands too). Raise
+#                              it to schedule only after you have read that
+#                              platform's terms (docs/07-safety-and-platform-rules.md,
+#                              Part 4), said the result in your main chat, and the
+#                              Builder recorded it in the Sync Doc.
+#                    never     Prepare only, for good. No AI ever posts, schedules
+#                              or opens its accounts. A personal account is
+#                              always "never".
+#  chrome_profile  The name of the Chrome profile where this brand's accounts
+#                  are signed in (docs/setup/chrome-hq.md). For a brand marked
+#                  "never", write "none": it is signed in on your phone only.
+#  accounts        Its social accounts. Two lines for each: the platform's
+#                  name and the public account name. You may add a third line,
+#                  "automation: prepare" or "automation: never", to hold ONE
+#                  account back while the rest of the brand is on "schedule".
+#                  An account can be more careful than its brand, never less.
+#  style_notes     How its content should look and sound. Include what it
+#                  must never say.
+#  feed_post_times The usual times for its feed posts (videos). Plain words.
+#                  The weekly plan uses them. Write "none" if it has none.
+#  stories_per_day How many story cards a day it gets. 0 means none.
+#  stories_on      Where you post its stories. Plain words.
+#  facts_from      Where true facts about it come from. The AIs use nothing else.
+#  hashtags        The hashtags it usually uses, or "none".
+#  notes           Anything else the two AIs should know about it.
+#  sync_doc_id     Its Sync Doc. LEAVE THIS LINE AS IT IS FOR NOW. You fill it
+#                  in at step 4 of the quickstart: paste the doc's address or
+#                  id, or write "shared" if it uses the shared doc from Part 2.
+#
+#  You may add lines of your own to a block, for example
+#  "opening_hours:". They are passed on to both AIs as written.
+# ---------------------------------------------------------------------
+brands:
+
+  # ----- Made-up brand 1: a website or product business -----
+  - name: "Sunny Side Bakery"
+    short_name: "sunnyside"
+    type: "website"
+    about: "A neighbourhood bakery that sells bread, cakes and pastries through its own website, for pickup and local delivery."
+    website: "https://sunnysidebakery.example"
+    automation: "prepare"    # raise to schedule after you read the platform's terms (docs/07 Part 4)
+    chrome_profile: "HQ Sunny Side Bakery"
+    accounts:
+      - platform: "TikTok"
+        handle: "@sunnyside.example"
+      - platform: "Instagram"
+        handle: "@sunnyside.example"
+      - platform: "YouTube"
+        handle: "@sunnyside.example"
+        # Stays prepare even after the brand is raised to schedule.
+        automation: "prepare"
+    style_notes: "Warm and plain-spoken. Close-ups of real bakes in morning light, cream and yellow. Short sentences. Never 'best in town' or any claim we cannot prove."
+    feed_post_times: "12:00 PM and 6:00 PM, every day"
+    stories_per_day: 4
+    stories_on: "Instagram and TikTok"
+    facts_from: "The live website and this form. Prices only as the website shows them today."
+    hashtags: "#sunnysidebakery #freshbread #localbakery"
+    notes: "A daily blog post and a daily health check of the website. Website changes go out only in the weekly release window."
+    sync_doc_id: "PASTE-SYNC-DOC-ID-IN-STEP-4"
+
+  # ----- Made-up brand 2: an affiliate or shop content account -----
+  - name: "Brand B"
+    short_name: "brandb"
+    type: "shop"
+    about: "A content account that shows useful desk gadgets for people who work from home. It earns a commission when someone buys through its shop links."
+    website: "none"
+    automation: "prepare"    # raise to schedule after you read the platform's terms (docs/07 Part 4)
+    chrome_profile: "HQ Brand B"
+    accounts:
+      - platform: "TikTok"
+        handle: "@brandb.example"
+      - platform: "Instagram"
+        handle: "@brandb.example"
+    style_notes: "Story, not ad: a real-life moment the product fits into. One product per video, shown in use. No hard sell, no 'buy now'."
+    feed_post_times: "5:00 PM on Tuesday, Thursday and Saturday"
+    stories_per_day: 3
+    stories_on: "TikTok and Instagram"
+    facts_from: "The product research sheet only. No link, price or claim that the sheet does not show."
+    hashtags: "#deskfinds #workfromhome"
+    notes: "Daily product research into the sheet: the top five per category and one pick each. Three product videos a week, each starting with the branded intro."
+    # The sheet where the daily product research goes. Only this kind of
+    # brand needs the line. Paste the sheet's address or id.
+    research_sheet_id: "PASTE-THE-RESEARCH-SHEET-ADDRESS"
+    sync_doc_id: "PASTE-SYNC-DOC-ID-IN-STEP-4"
+
+  # ----- Made-up brand 3: a local-content app or account -----
+  - name: "Brand C"
+    short_name: "brandc"
+    type: "local"
+    about: "A local guide for one town. Short videos put two independent shops or places to eat side by side and ask people which one they pick."
+    website: "none"
+    automation: "prepare"    # raise to schedule after you read the platform's terms (docs/07 Part 4)
+    chrome_profile: "HQ Brand C"
+    accounts:
+      - platform: "TikTok"
+        handle: "@brandc.example"
+    style_notes: "A friendly local guide. Real, checked facts only. No rankings and no invented reviews. Every matchup ends with a question for the comments."
+    feed_post_times: "8:00 AM, 11:00 AM, 2:00 PM, 5:00 PM and 8:00 PM, every day"
+    stories_per_day: 3
+    stories_on: "TikTok"
+    facts_from: "Checked public sources, each written into the calendar with its link. A place is used only after checking that it is still open."
+    hashtags: "#shoplocal #localfinds"
+    notes: "Five short videos a day. Stories are stills of the videos' end cards. Photos only from free, licensed sources, with credit. Never copy a photo or a logo from a map, a review site or a business's own pages."
+    sync_doc_id: "PASTE-SYNC-DOC-ID-IN-STEP-4"
+
+  # ----- Made-up brand 4: a personal account (never automated) -----
+  - name: "My own account"
+    short_name: "personal"
+    type: "personal"
+    about: "The CEO's own personal account: what running these businesses is really like."
+    website: "none"
+    automation: "never"
+    chrome_profile: "none"
+    accounts:
+      - platform: "Instagram"
+        handle: "@alex.example"
+    style_notes: "First person, honest, no selling. The CEO's own recorded voice, never an AI voice."
+    feed_post_times: "none"
+    stories_per_day: 0
+    stories_on: "none"
+    facts_from: "The CEO only. Nothing is stated about the CEO's life or numbers that the CEO did not say."
+    hashtags: "none"
+    notes: "One video and its caption when the CEO asks for it. Suggest a posting time. Nobody posts here but the CEO."
+    sync_doc_id: "PASTE-SYNC-DOC-ID-IN-STEP-4"
+
+
+# ---------------------------------------------------------------------
+#  PART 9: ADDED BY LATER VERSIONS OF MASTER
+#  Lines that newer versions of Master need. If your own form does not
+#  have one of them yet, the check (doctor) tells you which one to copy
+#  here from the example.
+# ---------------------------------------------------------------------
+
+# Task 13, share lessons: when the weekly lesson draft is written. It
+# runs only on your weekly_deep_day, and only if share_lessons is true.
+# Pick a time AFTER your tune-up (tune_up_time), so that the week's
+# tune-up is finished. A time inside your quiet hours is fine: the
+# draft waits for your morning list and never buzzes your phone.
+share_lessons_time: "11:00 PM"
+
+# Live Link add-on only (see addons/live-link/README.md). Leave both
+# lines exactly as they are unless you set up Live Link. Its guide
+# tells you what to put here. "none" means Live Link is not set up.
+# The address of the Manager's chat, as shown in your browser:
+manager_chat_url: "none"
+# The name of that chat, spelled exactly as it shows on the screen:
+manager_chat_name: "Master Manager"
