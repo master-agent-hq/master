@@ -18,6 +18,12 @@ Updates never change your folder `my-business/`. How updates arrive: [docs/06-up
 
 Nothing yet.
 
+## [1.2.1] - 2026-12-16
+
+### Fixed
+
+- START-HERE.md says which folder to use when the ZIP unpacks into a folder inside a folder.
+
 ## [1.2.0] - 2026-12-16
 
 **Claude can now set Master up with you.**

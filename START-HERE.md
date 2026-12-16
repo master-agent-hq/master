@@ -4,7 +4,7 @@ Claude sets Master up with you, one small step at a time. You answer plain quest
 
 ## For you, the owner
 
-1. Put the `master` folder on the computer that will stay on. (Downloaded the ZIP? On Windows, right-click it and choose "Extract All". On a Mac, double-click it. Then rename the folder from `master-main` to `master`.)
+1. Put the `master` folder on the computer that will stay on. (Downloaded the ZIP? On Windows, right-click it and choose "Extract All". On a Mac, double-click it. Then rename the folder from `master-main` to `master`. If there is another `master-main` inside, use the inner one: the right folder has this file in it.)
 2. Open the Claude desktop app. Start a new conversation, and from the message box add the `master` folder. Let Claude edit files in it.
 3. Paste this and send it:
 
