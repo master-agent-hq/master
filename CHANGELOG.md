@@ -18,6 +18,18 @@ Updates never change your folder `my-business/`. How updates arrive: [docs/06-up
 
 Nothing yet.
 
+## [1.2.0] - 2026-12-16
+
+**Claude can now set Master up with you.**
+
+### Added
+
+- **[START-HERE.md](START-HERE.md)**: three short steps for you, and a guide that Claude follows. It asks one question at a time, fills in the form, runs the commands, checks each step, and remembers where you stopped. Setting up by hand still works the same way ([docs/01-quickstart.md](docs/01-quickstart.md)).
+
+### Fixed
+
+- The quickstart no longer says you must sign in to GitHub when a terminal asks for a username. The repository is public, so that question means the address is wrong.
+
 ## [1.1.0] - 2026-12-15
 
 **Master is free.** The repository is public: anyone can copy it, use it, change it and learn from it.

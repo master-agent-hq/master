@@ -4,6 +4,7 @@
   "about": "Which paths belong to Master and which belong to you. scripts/update.sh replaces, adds and removes only product-owned paths. It never touches a buyer-owned path, even when the public copy contains files there. A path that ends in / is a whole folder. my-business/README.md and my-business/.gitkeep arrive once, with your first copy of Master, and are yours from then on: later versions never change them, so the current description of that folder is in docs/06-updating.md and in the CHANGELOG.",
   "product_owned": [
     "README.md",
+    "START-HERE.md",
     "RULES.md",
     "LICENSE.md",
     "VERSION",
@@ -28,6 +29,8 @@
   ],
   "buyer_owned_contents": {
     "my-business/master.config.yaml": "your form about your businesses",
+    "my-business/setup-progress.md": "where your setup with Claude stands, so it can carry on",
+    "my-business/to-paste/": "the texts you paste during the setup with Claude (safe to delete afterwards)",
     "my-business/overrides.md": "your own rule additions and the standing rules in force",
     "my-business/tune-up-log.md": "dated notes from the daily tune-up",
     "my-business/lessons-to-share.md": "drafts of general lessons, only if you opted in",

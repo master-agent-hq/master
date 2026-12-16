@@ -6,7 +6,9 @@
 git clone https://github.com/master-agent-hq/master master
 ```
 
-Not used to Git? On the [repository page](https://github.com/master-agent-hq/master), press the green **Code** button, then **Download ZIP**. Then follow [docs/01-quickstart.md](docs/01-quickstart.md).
+Not used to Git? On the [repository page](https://github.com/master-agent-hq/master), press the green **Code** button, then **Download ZIP**.
+
+**The easy way to set it up:** let Claude walk you through it. Open [START-HERE.md](START-HERE.md), do its three short steps, and answer Claude's questions. Rather do it by hand? Follow [docs/01-quickstart.md](docs/01-quickstart.md).
 
 ## What Master is, in 5 lines
 
@@ -34,7 +36,7 @@ The full list of accounts is in [docs/setup/accounts-checklist.md](docs/setup/ac
 
 ## Your first hour
 
-Follow **[docs/01-quickstart.md](docs/01-quickstart.md)** from top to bottom. It has seven steps, and each one tells you what you should see before you move on:
+Claude can do this hour with you: see **[START-HERE.md](START-HERE.md)**. To do it by hand, follow **[docs/01-quickstart.md](docs/01-quickstart.md)** from top to bottom. It has seven steps, and each one tells you what you should see before you move on:
 
 1. Make the computer stay on.
 2. Fill in one form about your businesses, and let a script check it.
@@ -59,6 +61,7 @@ Four kinds of business are covered from the start: a website or product business
 ```
 master/
 ├── README.md                      you are here
+├── START-HERE.md                  set Master up with Claude, one question at a time
 ├── RULES.md                       the 12 house rules (pasted into both AIs)
 ├── LICENSE.md                     free to use and change, not to resell
 ├── VERSION                        the version you have

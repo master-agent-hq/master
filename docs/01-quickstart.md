@@ -1,5 +1,7 @@
 # Quickstart: install Master, step by step
 
+**Want help?** Claude can walk you through all of this and do the file and command work: open [START-HERE.md](../START-HERE.md). This page is the same setup by hand.
+
 This is the whole install path, in order. Every step says what to do and what you should see when it worked. Do not go on until you see it.
 
 **Time.** About an hour today for one or two businesses, closer to an hour and a half for four. Today you finish steps 1 to 5 and switch on the first two tasks. The rest of step 6 is spread over your first week on purpose, so that each task proves itself before the next one starts.
@@ -399,7 +401,7 @@ Tick these off as the week goes.
 
 | What you see | What to do |
 | --- | --- |
-| The terminal asks for "Username for 'https://github.com'" or a password | This computer is not signed in to GitHub. Press Ctrl+C, then do step 4 of [Get Master onto the computer](#get-master-onto-the-computer). Never type your GitHub password there. |
+| The terminal asks for "Username for 'https://github.com'" or a password | Press Ctrl+C and check the address in step 5 of [Get Master onto the computer](#get-master-onto-the-computer). A public repository never asks for a sign-in. Never type your GitHub password there. |
 | The terminal says `node`, `git` or `gh` is not recognised | It is not installed, or the terminal was open while you installed it. Install it, close the terminal, open a new one and go back into the `master` folder. |
 | The check lists missing or blank lines | Fill each line it names in `my-business/master.config.yaml`, save, run the check again. |
 | A script reports an error in the form itself | Nearly always spaces. Compare the line it names with the same line in the example: same spaces in front, no Tab, quotation marks closed. |
